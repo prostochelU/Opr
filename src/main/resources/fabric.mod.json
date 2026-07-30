@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "automacing",
+  "version": "1.0.0",
+  "name": "Automacing Addon",
+  "description": "Автоматическая смена элитры на нагрудник при пикировании на игрока.",
+  "authors": ["Developer"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "meteor": [
+      "meteor.addon.automacing.AutomacingAddon"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "minecraft": "~1.21.1",
+    "meteor-client": "*"
+  }
+}
