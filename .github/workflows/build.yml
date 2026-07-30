@@ -21,18 +21,13 @@ jobs:
 
     - name: Setup Clean Project Structure
       run: |
-        # Полностью очищаем корень от проблемных конфигураций
         rm -f build.gradle settings.gradle gradle.properties gradlew gradlew.bat
         rm -rf gradle
         
-        # Генерируем идеальный gradle.properties
         echo "org.gradle.jvmargs=-Xmx2G -Dfile.encoding=UTF-8" > gradle.properties
         echo "fabric.loom.disable_manifest_values=true" >> gradle.properties
-        
-        # Генерируем идеальный settings.gradle
         echo "rootProject.name = 'automacing'" > settings.gradle
         
-        # Генерируем проверенный build.gradle (с экранированием спецсимволов)
         cat << 'EOF' > build.gradle
         plugins {
             id 'fabric-loom' version '1.7-SNAPSHOT'
@@ -62,7 +57,12 @@ jobs:
         }
         EOF
 
-    - name: Build Mod with Standalone Gradle
+    - name: Setup Gradle 8.10
+      uses: gradle/actions/setup-gradle@v4
+      with:
+        gradle-version: '8.10'
+
+    - name: Build Mod with Fixed Gradle
       run: gradle build --no-daemon
 
     - name: Upload Finished Mod (.JAR)
